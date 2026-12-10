@@ -8,6 +8,7 @@ const tabs = [
   { href: "/", label: "Dashboard", icon: "dashboard" },
   { href: "/sessions", label: "Sessions", icon: "sessions" },
   { href: "/stats", label: "Stats", icon: "stats" },
+  { href: "/recap", label: "Recap", icon: "recap" },
   { href: "/players", label: "Players", icon: "players" },
 ];
 
@@ -42,6 +43,15 @@ function TabIcon({ name }: { name: string }) {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
         <path d="M4 20V11M10 20V5M16 20v-7M22 20H2" />
+      </svg>
+    );
+  }
+  if (name === "recap") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
+        <path d="M4 19.5h16M6.5 16V9M12 16V4.5M17.5 16v-4" />
+        <circle cx="6.5" cy="6" r="1.5" />
+        <circle cx="17.5" cy="8.5" r="1.5" />
       </svg>
     );
   }

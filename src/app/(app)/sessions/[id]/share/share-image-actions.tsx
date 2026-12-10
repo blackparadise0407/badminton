@@ -7,9 +7,11 @@ import { useI18n } from "../../../../i18n-provider";
 export function ShareImageActions({
   imageUrl,
   fileName,
+  title = "Badminton session",
 }: {
   imageUrl: string;
   fileName: string;
+  title?: string;
 }) {
   const [sharing, setSharing] = useState(false);
   const notify = useToast();
@@ -34,7 +36,7 @@ export function ShareImageActions({
         return;
       }
 
-      await navigator.share({ files: [image], title: t("Badminton session") });
+      await navigator.share({ files: [image], title: t(title) });
     } catch (reason) {
       if (reason instanceof DOMException && reason.name === "AbortError") return;
       notify(
